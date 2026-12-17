@@ -110,4 +110,4 @@ Anda dapat membakar file ISO **41 Bit IT Service Desk OS** ke flashdisk mengguna
 
 ## 📜 Lisensi & Catatan Akademis
 
-Proyek ini dikembangkan sebagai karya **Tugas Akhir / Skripsi** di bidang Sistem Operasi dan Infrastruktur Jaringan. Didistribusikan di bawah lisensi terbuka [GNU General Public License v3.0](LICENSE).
+Proyek ini dikembangkan sebagai karya **Tugas Akhir** di bidang Sistem Operasi dan Infrastruktur Jaringan. Didistribusikan di bawah lisensi terbuka [GNU General Public License v3.0](LICENSE).
