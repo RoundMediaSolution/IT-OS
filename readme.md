@@ -1,98 +1,123 @@
-# 41 Bit IT Service Desk OS
+# 🛠️ 41 Bit IT Service Desk OS (Rescue Edition)
 
-Tugas Akhir Mata Kuliah Sistem Operasi  
-Program Studi Teknik Informatika / Sistem Informasi  
-Fakultas Ilmu Komputer  
-Universitas Dian Nuswantoro  
+[![Platform](https://img.shields.io/badge/Platform-GNU%2FLinux-orange.svg)]()
+[![Base](https://img.shields.io/badge/Base-Lubuntu%2022.04%20LTS-blue.svg)]()
+[![Desktop](https://img.shields.io/badge/DE-LXQt%20Custom-cyan.svg)]()
+[![Kernel](https://img.shields.io/badge/Kernel-Linux%206.8%20HWE-green.svg)]()
+[![University](https://img.shields.io/badge/Academic-Universitas%20Dian%20Nuswantoro-blueviolet.svg)]()
 
----
-
-## 1. Deskripsi Proyek
-
-41 Bit IT Service Desk OS adalah distribusi sistem operasi berbasis Linux yang dirancang khusus sebagai *Live USB Rescue Appliance* untuk kebutuhan teknisi komputer, IT Support, dan administrator sistem. Sistem operasi ini bekerja sepenuhnya di dalam memori utama (RAM) secara *stateless* tanpa melakukan modifikasi atau instalasi permanen pada media penyimpanan internal perangkat target.
-
-Sistem operasi ini dikembangkan untuk menjawab tantangan operasional penanganan insiden perangkat keras, kegagalan sistem operasi utama (khususnya Microsoft Windows), pemulihan data pasca-kerusakan partisi, serta audit kepatuhan perangkat keras dan jaringan secara cepat di lingkungan korporasi maupun institusi pendidikan.
+> **Sistem Operasi Portabel Berbasis GNU/Linux Khusus Teknisi IT, Helpdesk, dan Network Administrator.**  
+> *Dikembangkan sebagai Proyek Akhir Mata Kuliah Sistem Operasi — Universitas Dian Nuswantoro (UDINUS).*
 
 ---
 
-## 2. Fitur dan Kemampuan Utama
+## 📌 1. Latar Belakang & Deskripsi Proyek
 
-### A. Penyelamatan dan Pemulihan Sistem Windows
-* Reset Kredensial Akun: Mengedit file Security Account Manager (SAM) untuk mereset kata sandi akun lokal Windows secara luring (offline) tanpa instalasi ulang.
-* Akses Partisi BitLocker: Membuka dan membaca partisi Windows yang terenkripsi BitLocker menggunakan kunci pemulihan (Recovery Key).
-* Perbaikan Sistem Berkas NTFS: Memperbaiki inkonsistensi struktur data, atribut *dirty bit*, dan metadata partisi Windows yang gagal *booting*.
+Dalam ekosistem korporat dan laboratorium komputer, teknisi IT (*Service Desk / Helpdesk*) sering menghadapi masalah kritis seperti sistem operasi Windows klien yang mengalami *Blue Screen* (BSOD), akun lokal yang terkunci/lupa kata sandi, partisi drive *corrupt*, hingga infeksi malware yang melumpuhkan sistem.
 
-### B. Diagnostik dan Pemantauan Perangkat Keras
-* Analisis S.M.A.R.T. Penyimpanan: Memeriksa sisa umur SSD (TBW), keberadaan *bad sector* pada HDD, serta histori suhu perangkat penyimpanan.
-* Audit Profil Perangkat Keras: Membaca informasi BIOS/UEFI, tipe motherboard, serial number, service tag pabrikan, dan nomor model prosesor secara akurat.
-* Uji Stabilitas Komponen: Memantau utilisasi inti prosesor, pemakaian memori kerja, dan status kapasitas serta degradasi baterai laptop.
+**41 Bit IT Service Desk OS** dirancang sebagai **"Plug & Play Rescue Appliance"** berbentuk Live USB mandiri. Sistem ini berjalan sepenuhnya di atas memori virtual (RAM) menggunakan teknologi **OverlayFS**, sehingga **sama sekali tidak menyentuh, mengubah, atau merusak data harddisk internal klien** kecuali diinstruksikan oleh teknisi.
 
-### C. Pemulihan Data dan Manajemen Partisi
-* Pemulihan Partisi Hilang: Mencari dan merekonstruksi tabel partisi yang korup atau terhapus (*partition table reconstruction*).
-* File Carving: Menyelamatkan berkas dokumen dan multimedia yang terhapus secara permanen dari drive yang rusak atau terformat.
-* Manajemen Partisi Tingkat Lanjut: Mengubah ukuran, memformat, dan memeriksa integritas sistem berkas multi-platform (NTFS, FAT32, exFAT, EXT4).
-* Kloning Sektor Darurat: Menyalin data blok-per-blok dari media penyimpanan yang mengalami kerusakan fisik (*bad sector*) ke media target yang sehat.
-
-### D. Audit Jaringan dan Dukungan Jarak Jauh
-* Analisis Paket Data: Fasilitas penangkapan dan inspeksi lalu lintas data jaringan tingkat rendah (*packet sniffing*) tanpa eskalasi hak akses administrator.
-* Monitoring Kualitas Wi-Fi: Pemantauan kekuatan sinyal (dBm), rasio *Signal-to-Noise* (SNR), dan deteksi interferensi kanal frekuensi secara langsung.
-* Remote Desktop Client: Akses jarak jauh ke server atau stasiun kerja lain melalui protokol RDP, VNC, dan SSH.
-* Uji Bandwidth dan Latensi: Diagnostik *throughput* jaringan lokal dan deteksi titik putus rute jaringan secara berkelanjutan.
-
-### E. Pembersih Malware Luring (Offline Antivirus)
-* Memindai dan mengeliminasi infeksi berkas jahat (virus, trojan, spyware) pada partisi Windows tanpa memuat sistem operasi target, sehingga malware tidak dapat memblokir proses pembersihan.
+Dilengkapi dengan antarmuka bertema **NOC Cyber-Dark (Rainmeter Style)**, sistem ini secara otomatis mendeteksi informasi perangkat keras, kesehatan baterai, alamat jaringan, serta latensi koneksi secara *real-time* begitu komputer dinyalakan.
 
 ---
 
-## 3. Fitur Eksklusif Terintegrasi
+## 🌟 2. Fitur Utama
 
-### A. Rainmeter-Style Desktop Live HUD
-Sistem menyajikan antarmuka pemantau real-time yang terintegrasi langsung pada latar belakang desktop dengan karakteristik:
-* Desain minimalis tanpa bingkai jendela (*frameless*) bertema *Dark NOC Mode*.
-* Fleksibilitas navigasi: Modul dapat digeser (*drag-and-drop*) secara bebas ke seluruh area layar menggunakan kursor mouse.
-* Pemantauan Identitas & Jaringan: Menampilkan serial number perangkat klien, alamat IPv4, Gateway lokal, DNS Server, dan Physical MAC Address secara otomatis.
-* Grafik Latensi Interaktif: Mengukur stabilitas koneksi jaringan melalui visualisasi grafik garis *real-time* dengan mekanisme penentuan target IP otomatis ke Gateway lokal serta opsi modifikasi target secara manual.
+### 🖥️ A. Interactive Rainmeter-Style Desktop HUD
+Widget pemantau performa yang terintegrasi langsung di desktop tanpa bingkai (*frameless*):
+* **Draggable Window:** Dapat diklik dan digeser (*drag-and-drop*) ke posisi mana pun di layar.
+* **System Audit Card:** Menampilkan Merk/Model laptop, Serial Number/Service Tag resmi, utilisasi CPU, konsumsi RAM, tipe Storage, dan status persentase baterai secara real-time.
+* **Network Monitor Card:** Menampilkan interface aktif, IPv4 Address, Gateway router, DNS server, dan Physical MAC Address.
+* **Real-Time Latency Graph:** Grafik visual latensi ICMP (Ping) dengan fitur **Auto-Detect Gateway** serta kolom input kustom (bisa diarahkan ke IP lokal atau domain publik seperti `www.google.com`).
 
-### B. Generator Laporan Audit Otomatis (One-Click Hardware Audit)
-Fasilitas skrip terpadu di desktop yang secara otomatis mengekstrak data identitas mesin, nomor seri pabrikan, spesifikasi prosesor, kapasitas RAM, daftar drive penyimpanan, dan status kapasitas baterai ke dalam format dokumen teks siap cetak untuk lampiran tiket helpdesk.
+### 📄 B. One-Click IT Hardware Audit Report
+* Teknisi cukup mengklik satu tombol di desktop untuk mengekstrak seluruh spesifikasi fisik perangkat klien (CPU, RAM, Serial Number, Storage, Battery Health).
+* Laporan otomatis tersimpan dalam format teks terstruktur yang siap dilampirkan ke dalam sistem **Tiket Helpdesk / Inventaris Aset**.
 
----
+### 🔐 C. Windows Rescue & Account Recovery
+* **Reset Password Windows (`chntpw`):** Membuka akun Windows lokal yang terkunci atau lupa kata sandi tanpa instal ulang.
+* **BitLocker Unlocker (`dislocker`):** Membaca dan mendekripsi partisi Windows yang terkunci BitLocker menggunakan *Recovery Key*.
+* **NTFS File System Repair:** Memperbaiki partisi Windows yang mengalami kerusakan *dirty bit*.
 
-## 4. Spesifikasi Minimum Perangkat Keras
+### 💾 D. Penyelamatan Data & Diagnostik Storage
+* **S.M.A.R.T SSD/HDD Health (`GSmartControl`):** Mengetahui sisa umur SSD (TBW) dan mendeteksi *bad sector* pada harddisk mekanik.
+* **File & Partition Recovery (`TestDisk` & `PhotoRec`):** Memulihkan dokumen, foto, atau partisi yang tidak sengaja terhapus/terformat.
+* **Partition Manager (`GParted`):** Utilitas partisi grafis untuk resize, pembagian partisi, dan format storage.
+* **Disk Cloning (`DDRescue-GUI`):** Menyelamatkan file dari harddisk fisik yang sudah sekarat secara sektor-per-sektor.
 
-Sistem operasi ini dioptimalkan untuk efisiensi sumber daya tinggi:
-* Arsitektur: 64-bit (x86_64)
-* Prosesor: Intel Core 2 Duo / AMD Athlon 64 atau yang lebih baru
-* Memori Utama (RAM): 1 GB (Rekomendasi: 2 GB untuk simulasi berat)
-* Media Boot: Flashdisk USB minimal kapasitas 8 GB (Direkomendasikan USB 3.0)
-* Tipe Firmware: Mendukung Legacy BIOS dan UEFI dengan Secure Boot aktif
+### 🌐 E. Network Auditing & Remote Support
+* **Packet Analyzer (`Wireshark`):** Sudah dikonfigurasi dengan izin akses *non-root packet capture*.
+* **Wi-Fi Signal Diagnostic (`Wavemon`):** Memantau kekuatan sinyal nirkabel (dBm) dan interferensi kanal di lokasi klien.
+* **Throughput & Speed Test:** Dilengkapi dengan `iperf3`, `speedtest-cli`, `mtr`, dan pemindai subnet `arp-scan`.
+* **Multi-Protocol Remote Desktop (`Remmina`):** Akses remote support via RDP, VNC, dan SSH.
 
----
-
-## 5. Tautan Unduhan Citra Sistem (ISO)
-
-Berkas citra resmi sistem operasi dapat diunduh melalui tautan repositori berikut:
-
-Tautan Unduh ISO:  
-https://drive.google.com/drive/folders/1E4KlHpReXRtD0f3LRowR2SoXXy4I6sWq?usp=sharing
-
----
-
-## 6. Petunjuk Penggunaan Media USB
-
-1. Unduh berkas citra ISO melalui tautan yang tersedia.
-2. Siapkan media penyimpanan Flashdisk kosong berkapasitas minimal 8 GB.
-3. Tulis berkas ISO ke media USB menggunakan utilitas penulisan citra diska:
-   * Pada Linux: Gunakan utilitas bawaan seperti USB Image Writer atau perintah berbasis `dd`.
-   * Pada Windows: Gunakan perangkat lunak Rufus dengan skema partisi **GPT** dan target sistem **UEFI (non-CSM)**.
-4. Hubungkan Flashdisk ke komputer target yang akan diperiksa.
-5. Masuk ke Boot Menu perangkat target (umumnya menekan F12, F9, atau Esc saat menyalakan komputer) dan pilih media USB.
-6. Sistem operasi akan langsung memuat lingkungan kerja teknisi di dalam memori tanpa menyentuh penyimpanan internal komputer target.
+### 🛡️ F. Offline Malware Cleaning
+* **ClamTk / ClamAV Antivirus:** Memindai dan membasmi virus pada partisi Windows saat sistem operasi Windows dalam kondisi mati (*offline scan*), mencegah malware melakukan perlawanan atau menyembunyikan diri.
 
 ---
 
-## 7. Identitas Akademik
+## 💻 3. Spesifikasi Minimum Komputer Target
 
-* Mata Kuliah: Sistem Operasi
-* Institusi: Fakultas Ilmu Komputer, Universitas Dian Nuswantoro
-* Tahun Akademik: 2024
+Karena dibangun di atas kernel yang sangat efisien dan desktop LXQt yang telah dioptimasi, sistem ini sangat ringan:
+
+| Komponen | Spesifikasi Minimum | Rekomendasi |
+| :--- | :--- | :--- |
+| **Arsitektur CPU** | 64-bit (x86_64) Intel / AMD | Intel Core i3 / AMD Ryzen setara |
+| **Kapasitas RAM** | 1 GB | 2 GB atau lebih |
+| **Media Boot** | Flashdisk USB 2.0 (8 GB) | Flashdisk USB 3.0 (16 GB+) |
+| **Firmware Boot** | BIOS Standar (Legacy) / UEFI | **UEFI dengan Secure Boot ON** |
+
+> 🔒 **Secure Boot Support:** Sistem ini mendukung tanda tangan digital Microsoft (*Signed Kernel & Shim Bootloader*), sehingga **dapat menyala langsung tanpa perlu mematikan Secure Boot pada menu BIOS klien**.
+
+---
+
+## 📥 4. Unduh File ISO
+
+File citra sistem operasi (*ISO Image*) siap pakai dapat diunduh melalui tautan resmi Google Drive berikut:
+
+[![Download ISO](https://img.shields.io/badge/Google%20Drive-Unduh%20ISO%20NETADMIN%20OS-1DA1F2?style=for-the-badge&logo=google-drive&logoColor=white)](https://drive.google.com/drive/folders/1E4KlHpReXRtD0f3LRowR2SoXXy4I6sWq?usp=sharing)
+
+> **Link Alternatif:** [Google Drive Mirror](https://drive.google.com/drive/folders/1E4KlHpReXRtD0f3LRowR2SoXXy4I6sWq?usp=sharing)
+
+---
+
+## 🚀 5. Panduan Penggunaan (Bakar ke Flashdisk)
+
+Sistem operasi ini **TIDAK PERLU DIINSTAL KE LAPTOP**. Cukup jalankan langsung dari Flashdisk (*Live USB*):
+
+### Opsi A: Menggunakan Linux Mint / Ubuntu
+1. Colokkan Flashdisk (minimal 8 GB).
+2. Buka aplikasi bawaan **USB Image Writer** (Pembuat Bootable USB).
+3. Pilih file ISO yang telah diunduh, lalu pilih drive flashdisk Anda.
+4. Klik **Tulis (Write)** dan tunggu hingga selesai.
+
+### Opsi B: Menggunakan Windows (Rufus)
+1. Buka aplikasi **Rufus**.
+2. Pilih drive flashdisk Anda dan masukkan file ISO.
+3. Pada **Skema Partisi**, pilih **GPT**.
+4. Pada **Sistem Target**, pilih **UEFI (non-CSM)**.
+5. Klik **Start**. Jika muncul pop-up konfirmasi, pilih **Write in ISO Image mode** (atau **DD mode**).
+
+### Cara Menjalankan di Laptop Klien:
+1. Colokkan flashdisk ke komputer/laptop yang ingin diperiksa.
+2. Nyalakan laptop, tekan tombol Boot Menu (misal: `F12` pada ThinkPad/Lenovo, `F8` pada Asus, `F9` pada HP).
+3. Pilih Flashdisk Anda pada daftar booting.
+4. Sistem akan otomatis memuat desktop, menampilkan wallpaper hitam pekat, menyajikan seluruh ikon alat teknisi di sebelah kiri, dan memunculkan widget **IT Service Desk HUD** di sebelah kanan.
+
+---
+
+## 🎓 6. Informasi Akademis
+
+Proyek ini disusun dan diajukan untuk memenuhi penilaian Tugas Akhir Mata Kuliah:
+
+* **Mata Kuliah:** Sistem Operasi
+* **Program Studi:** S1 Teknik Informatika
+* **Fakultas:** Fakultas Ilmu Komputer (FIK)
+* **Perguruan Tinggi:** **Universitas Dian Nuswantoro (UDINUS)**
+* **Tahun Akademik:** 2024 / 2025
+
+---
+
+## ⚖️ Lisensi & Catatan Etika
+* Sistem operasi ini didistribusikan di bawah lisensi terbuka **GNU General Public License v3.0 (GPLv3)**.
+* Segala utilitas pemulihan (*password reset* dan *data recovery*) ditujukan secara ketat untuk **pemeliharaan sah, penyelamatan data legal, dan tujuan akademis/edukasi**.
