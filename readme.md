@@ -1,113 +1,98 @@
-# 🛠️ 41 Bit IT Service Desk OS (Rescue Edition)
+# 41 Bit IT Service Desk OS
 
-![License](https://img.shields.io/badge/License-GPLv3-blue.svg)
-![Architecture](https://img.shields.io/badge/Arch-x86__64-orange.svg)
-![Base](https://img.shields.io/badge/Base-Lubuntu%2022.04%20LTS-purple.svg)
-![Kernel](https://img.shields.io/badge/Kernel-6.8%20HWE-green.svg)
-![Mode](https://img.shields.io/badge/Execution-Pure%20Live%20USB-red.svg)
-
-> **The Ultimate Plug-and-Play Live USB Rescue & Diagnostic Appliance for IT Helpdesk, Field Technicians, and Network Engineers.**
+Tugas Akhir Mata Kuliah Sistem Operasi  
+Program Studi Teknik Informatika / Sistem Informasi  
+Fakultas Ilmu Komputer  
+Universitas Dian Nuswantoro  
 
 ---
 
-## 📌 Tentang Sistem Operasi
+## 1. Deskripsi Proyek
 
-**41 Bit IT Service Desk OS** adalah sistem operasi mandiri (*independent rescue OS*) berbasis Linux yang dirancang khusus untuk memenuhi kebutuhan teknisi IT lapangan dan *Helpdesk Support*. 
+41 Bit IT Service Desk OS adalah distribusi sistem operasi berbasis Linux yang dirancang khusus sebagai *Live USB Rescue Appliance* untuk kebutuhan teknisi komputer, IT Support, dan administrator sistem. Sistem operasi ini bekerja sepenuhnya di dalam memori utama (RAM) secara *stateless* tanpa melakukan modifikasi atau instalasi permanen pada media penyimpanan internal perangkat target.
 
-Sistem ini beroperasi **100% dari media USB (Live Session)** tanpa perlu instalasi ke harddisk dan tidak mengubah sistem berkas (*filesystem*) bawaan laptop klien. Dilengkapi dengan antarmuka **NOC Pitch-Black Theme**, dashboard diagnostik real-time bergaya Rainmeter, dan senjata lengkap untuk perbaikan sistem Windows, pemulihan data, audit hardware, hingga inspeksi jaringan.
-
----
-
-## ⚡ Fitur Utama (Key Features)
-
-### 1. 🛡️ Pure Live USB & Non-Destructive
-* Berjalan sepenuhnya di dalam **Virtual RAM (OverlayFS)**.
-* Menjamin keamanan data harddisk klien: tidak ada data internal yang terhapus atau tertimpa saat pengujian berlangsung.
-
-### 2. 🔐 Lolos UEFI Secure Boot Out-of-the-Box
-* Dilengkapi dengan sertifikasi tanda tangan resmi (*Microsoft-signed shim loader*).
-* Dapat dinyalakan langsung pada laptop enterprise modern (keluaran 2020–2025) **tanpa perlu mematikan fitur Secure Boot di BIOS**.
-
-### 3. 🖥️ Interactive Draggable Desktop HUD (Rainmeter Style)
-Widget pemantau real-time yang menyatu langsung dengan latar belakang desktop (dapat diklik dan digeser bebas menggunakan mouse):
-* **Hardware Audit Card:** Membaca Merk, Model, Nomor Seri / Service Tag, CPU Load, RAM Usage, Model Storage/SSD, dan *Battery Health*.
-* **Network Monitor Card:** Menampilkan status koneksi, IPv4 Address, Gateway Router, DNS Server, dan Physical MAC Address.
-* **Real-Time Latency Graph:** Kurva grafik latensi (Ping) dinamis dengan fitur *Auto-Detect Gateway* serta kolom input untuk mengubah target host/domain secara manual.
-
-### 4. 🚀 Zero Bloatware & Minimalist NOC Look
-* Seluruh aplikasi perkantoran, game, dan efek visual yang tidak relevan telah dipangkas habis.
-* Menghasilkan efisiensi memori tingkat tinggi (konsumsi RAM idle hanya ~350 MB) dan kecepatan boot yang sangat responsif.
+Sistem operasi ini dikembangkan untuk menjawab tantangan operasional penanganan insiden perangkat keras, kegagalan sistem operasi utama (khususnya Microsoft Windows), pemulihan data pasca-kerusakan partisi, serta audit kepatuhan perangkat keras dan jaringan secara cepat di lingkungan korporasi maupun institusi pendidikan.
 
 ---
 
-## 🧰 Daftar Senjata & Utilitas Bawaan
+## 2. Fitur dan Kemampuan Utama
 
-| Kategori | Alat / Tool | Fungsi Utama di Lapangan |
-| :--- | :--- | :--- |
-| **Windows Recovery** | `chntpw` | Mereset kata sandi akun Administrator/User Windows yang terkunci secara offline tanpa merusak sistem. |
-| | `dislocker` | Membuka dan membaca partisi Windows yang terenkripsi oleh **BitLocker** menggunakan Recovery Key. |
-| | `ntfs-3g` / `ntfsfix` | Memperbaiki partisi harddisk Windows yang corrupt atau terkena *dirty-bit* akibat mati mendadak. |
-| **Storage & Data Rescue** | `TestDisk` | Memulihkan partisi harddisk yang hilang atau berubah format menjadi `RAW`. |
-| | `PhotoRec` | Menyelamatkan dokumen (Word/Excel/PDF), foto, dan arsip data yang terhapus permanen dari storage. |
-| | `GSmartControl` | Membaca atribut kesehatan S.M.A.R.T, persentase umur SSD, dan deteksi *bad sector* fisik harddisk. |
-| | `GParted` | Manajemen partisi disk modern (Resize, Partition, Format NTFS/EXT4/FAT32). |
-| | `DDRescue & GUI` | Kloning data sektor-per-sektor dari harddisk yang sudah mengalami kerusakan fisik parah. |
-| **Hardware & Asset Audit** | **Generate IT Audit Report** | Fitur signature satu-klik di desktop untuk mencetak spesifikasi lengkap laptop dan Service Tag ke dalam file teks tiket helpdesk. |
-| | `HardInfo` | Profiler perangkat keras visual menyerupai *Device Manager* di Windows. |
-| | `inxi` & `dmidecode` | Audit informasi BIOS, motherboard, dan slot RAM secara mendalam. |
-| **Network Troubleshooting** | `Wireshark` | Analisis protokol dan lalu lintas paket jaringan (dapat berjalan langsung tanpa hak akses root). |
-| | `Wavemon` | Pemantau sinyal Wi-Fi real-time untuk memeriksa kekuatan dBm dan interferensi kanal nirkabel. |
-| | `Speedtest-CLI` | Uji kecepatan throughput internet kantor langsung melalui terminal. |
-| | `iperf3` | Pengujian kapasitas bandwidth kabel LAN lokal dari titik meja klien ke server. |
-| | `Nmap` & `Arp-Scan` | Pemindaian perangkat yang aktif (*Who-is-on-my-LAN*) dan audit port terbuka. |
-| **Keamanan & Remote** | `ClamTk / ClamAV` | Pemindai virus offline untuk membersihkan drive Windows yang terinfeksi ransomware/trojan tanpa menyalakan Windows-nya. |
-| | `Remmina` | Klien remote desktop multi-protokol (RDP, VNC, SSH). |
+### A. Penyelamatan dan Pemulihan Sistem Windows
+* Reset Kredensial Akun: Mengedit file Security Account Manager (SAM) untuk mereset kata sandi akun lokal Windows secara luring (offline) tanpa instalasi ulang.
+* Akses Partisi BitLocker: Membuka dan membaca partisi Windows yang terenkripsi BitLocker menggunakan kunci pemulihan (Recovery Key).
+* Perbaikan Sistem Berkas NTFS: Memperbaiki inkonsistensi struktur data, atribut *dirty bit*, dan metadata partisi Windows yang gagal *booting*.
 
----
+### B. Diagnostik dan Pemantauan Perangkat Keras
+* Analisis S.M.A.R.T. Penyimpanan: Memeriksa sisa umur SSD (TBW), keberadaan *bad sector* pada HDD, serta histori suhu perangkat penyimpanan.
+* Audit Profil Perangkat Keras: Membaca informasi BIOS/UEFI, tipe motherboard, serial number, service tag pabrikan, dan nomor model prosesor secara akurat.
+* Uji Stabilitas Komponen: Memantau utilisasi inti prosesor, pemakaian memori kerja, dan status kapasitas serta degradasi baterai laptop.
 
-## 💻 Kebutuhan Sistem Minimum (System Requirements)
+### C. Pemulihan Data dan Manajemen Partisi
+* Pemulihan Partisi Hilang: Mencari dan merekonstruksi tabel partisi yang korup atau terhapus (*partition table reconstruction*).
+* File Carving: Menyelamatkan berkas dokumen dan multimedia yang terhapus secara permanen dari drive yang rusak atau terformat.
+* Manajemen Partisi Tingkat Lanjut: Mengubah ukuran, memformat, dan memeriksa integritas sistem berkas multi-platform (NTFS, FAT32, exFAT, EXT4).
+* Kloning Sektor Darurat: Menyalin data blok-per-blok dari media penyimpanan yang mengalami kerusakan fisik (*bad sector*) ke media target yang sehat.
 
-* **Processor:** 64-bit Dual-Core x86_64 (Intel Core i3/i5/i7/Celeron atau AMD Ryzen/Athlon).
-* **RAM:** Minimal **1 GB** (Direkomendasikan 2 GB atau lebih).
-* **Media Penyimpanan:** Flashdisk USB berkapasitas minimal **8 GB** (USB 3.0 sangat direkomendasikan untuk kecepatan maksimal).
-* **Display:** Resolusi layar 1024 x 768 atau lebih tinggi.
+### D. Audit Jaringan dan Dukungan Jarak Jauh
+* Analisis Paket Data: Fasilitas penangkapan dan inspeksi lalu lintas data jaringan tingkat rendah (*packet sniffing*) tanpa eskalasi hak akses administrator.
+* Monitoring Kualitas Wi-Fi: Pemantauan kekuatan sinyal (dBm), rasio *Signal-to-Noise* (SNR), dan deteksi interferensi kanal frekuensi secara langsung.
+* Remote Desktop Client: Akses jarak jauh ke server atau stasiun kerja lain melalui protokol RDP, VNC, dan SSH.
+* Uji Bandwidth dan Latensi: Diagnostik *throughput* jaringan lokal dan deteksi titik putus rute jaringan secara berkelanjutan.
+
+### E. Pembersih Malware Luring (Offline Antivirus)
+* Memindai dan mengeliminasi infeksi berkas jahat (virus, trojan, spyware) pada partisi Windows tanpa memuat sistem operasi target, sehingga malware tidak dapat memblokir proses pembersihan.
 
 ---
 
-## 📥 Panduan Penulisan ke Flashdisk (How to Flash)
+## 3. Fitur Eksklusif Terintegrasi
 
-Anda dapat membakar file ISO **41 Bit IT Service Desk OS** ke flashdisk menggunakan salah satu aplikasi berikut:
+### A. Rainmeter-Style Desktop Live HUD
+Sistem menyajikan antarmuka pemantau real-time yang terintegrasi langsung pada latar belakang desktop dengan karakteristik:
+* Desain minimalis tanpa bingkai jendela (*frameless*) bertema *Dark NOC Mode*.
+* Fleksibilitas navigasi: Modul dapat digeser (*drag-and-drop*) secara bebas ke seluruh area layar menggunakan kursor mouse.
+* Pemantauan Identitas & Jaringan: Menampilkan serial number perangkat klien, alamat IPv4, Gateway lokal, DNS Server, dan Physical MAC Address secara otomatis.
+* Grafik Latensi Interaktif: Mengukur stabilitas koneksi jaringan melalui visualisasi grafik garis *real-time* dengan mekanisme penentuan target IP otomatis ke Gateway lokal serta opsi modifikasi target secara manual.
 
-### Opsi A: Menggunakan Linux Mint / Ubuntu (Paling Direkomendasikan)
-1. Colokkan flashdisk Anda ke komputer.
-2. Buka aplikasi bawaan: **USB Image Writer** (*Pembuat Diska USB*).
-3. Pilih file ISO `41_Bit_IT_Service_Desk_OS.iso`.
-4. Pilih drive Flashdisk Anda, lalu klik **Tulis (Write)**.
-
-### Opsi B: Menggunakan Rufus (Pengguna Windows)
-1. Colokkan flashdisk dan buka **Rufus**.
-2. Pilih file ISO sistem operasi.
-3. Skema Partisi: **GPT**
-4. Sistem Target: **UEFI (non-CSM)**
-5. Klik **Mulai (Start)**. Jika muncul konfirmasi, pilih opsi **Write in DD Image mode**.
-
-### Opsi C: Menggunakan Ventoy (Multi-Boot)
-1. Cukup salin file `.iso` langsung ke dalam flashdisk yang telah terpasang **Ventoy**.
+### B. Generator Laporan Audit Otomatis (One-Click Hardware Audit)
+Fasilitas skrip terpadu di desktop yang secara otomatis mengekstrak data identitas mesin, nomor seri pabrikan, spesifikasi prosesor, kapasitas RAM, daftar drive penyimpanan, dan status kapasitas baterai ke dalam format dokumen teks siap cetak untuk lampiran tiket helpdesk.
 
 ---
 
-## 🚀 Cara Penggunaan di Laptop Klien
+## 4. Spesifikasi Minimum Perangkat Keras
 
-1. Colokkan Flashdisk ke laptop klien yang bermasalah (dalam keadaan mati).
-2. Nyalakan laptop dan langsung tekan tombol **Boot Menu Key** (biasanya `F12`, `Fn+F12`, `F9`, atau `Esc` tergantung merk laptop).
-3. Pilih flashdisk Anda pada daftar boot.
-4. Sistem akan menampilkan animasi boot splash dan langsung masuk ke desktop:
-   * **Sisi Kiri:** Semua ikon alat perbaikan (GParted, TestDisk, Wireshark, dll) siap digunakan.
-   * **Sisi Kanan:** Dashboard spesifikasi hardware dan grafik jaringan langsung menyala otomatis.
-5. Setelah perbaikan selesai, cukup lakukan *Shutdown*, cabut flashdisk, dan laptop klien siap dikembalikan ke pengguna!
+Sistem operasi ini dioptimalkan untuk efisiensi sumber daya tinggi:
+* Arsitektur: 64-bit (x86_64)
+* Prosesor: Intel Core 2 Duo / AMD Athlon 64 atau yang lebih baru
+* Memori Utama (RAM): 1 GB (Rekomendasi: 2 GB untuk simulasi berat)
+* Media Boot: Flashdisk USB minimal kapasitas 8 GB (Direkomendasikan USB 3.0)
+* Tipe Firmware: Mendukung Legacy BIOS dan UEFI dengan Secure Boot aktif
 
 ---
 
-## 📜 Lisensi & Catatan Akademis
+## 5. Tautan Unduhan Citra Sistem (ISO)
 
-Proyek ini dikembangkan sebagai karya **Tugas Akhir** di bidang Sistem Operasi dan Infrastruktur Jaringan. Didistribusikan di bawah lisensi terbuka [GNU General Public License v3.0](LICENSE).
+Berkas citra resmi sistem operasi dapat diunduh melalui tautan repositori berikut:
+
+Tautan Unduh ISO:  
+https://drive.google.com/drive/folders/1E4KlHpReXRtD0f3LRowR2SoXXy4I6sWq?usp=sharing
+
+---
+
+## 6. Petunjuk Penggunaan Media USB
+
+1. Unduh berkas citra ISO melalui tautan yang tersedia.
+2. Siapkan media penyimpanan Flashdisk kosong berkapasitas minimal 8 GB.
+3. Tulis berkas ISO ke media USB menggunakan utilitas penulisan citra diska:
+   * Pada Linux: Gunakan utilitas bawaan seperti USB Image Writer atau perintah berbasis `dd`.
+   * Pada Windows: Gunakan perangkat lunak Rufus dengan skema partisi **GPT** dan target sistem **UEFI (non-CSM)**.
+4. Hubungkan Flashdisk ke komputer target yang akan diperiksa.
+5. Masuk ke Boot Menu perangkat target (umumnya menekan F12, F9, atau Esc saat menyalakan komputer) dan pilih media USB.
+6. Sistem operasi akan langsung memuat lingkungan kerja teknisi di dalam memori tanpa menyentuh penyimpanan internal komputer target.
+
+---
+
+## 7. Identitas Akademik
+
+* Mata Kuliah: Sistem Operasi
+* Institusi: Fakultas Ilmu Komputer, Universitas Dian Nuswantoro
+* Tahun Akademik: 2024
